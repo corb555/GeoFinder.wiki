@@ -5,7 +5,7 @@ GeoFinder validates all the place names in a GEDCOM genealogy file and adds thei
 ### Contents  
 [Overview](#overview)  
 [Installation](#installation)  
-[Setup Usage](#setup)   
+[GeoUtil Usage](#geoutil)   
 [GeoFinder Usage](#geofinder)   
 [Matching Guidelines](#match)  
 [Normalization](#normalization)  
@@ -43,14 +43,14 @@ GeoFinder uses gazetteer files downloaded rather than using an online API.  Whil
 	1. Click on "Clone or Download"
 	1. Click on "Download ZIP"
 	1. Create a folder for these and unzip the files. This must be a different folder than the geoname_data folder.
-1. Launch Setup.py as described in the next section.
+1. Launch GeoUtil.py as described in the next section.
 
-<a name="setup"></a>
-## Setup.py Usage  
-Setup.py does the initial setup and also allows you to change configuration settings at any time. 
+<a name="geoutil"></a>
+## GeoUtil.py Usage  
+GeoUtil.py does the initial setup and also allows you to change configuration settings at any time. 
   
-Launch Setup.py from the command line:   
-      `python3 Setup.py`  
+Launch GeoUtil.py from the command line:   
+      `python3 GeoUtil.py`  
 See [Launching Python](#python) below for more details.   
         
 The following tabs are displayed.
