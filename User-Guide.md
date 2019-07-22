@@ -88,8 +88,9 @@ The following tabs are displayed.  After modifications, click on Exit - don't me
   1. County, State/Province, Country  
   1. City, County, State/Province, Country 
   1. Prefix, City, County, State/Province, Country 
-  1. City (only city present)
+  1. City 
   1. City, State/Province
+  1. City, Country
  
 * State/Province and/or County can be left out but a comma should be used in their place.  
 * For the United Kingdom, the UK is the Country and, for example, England would be in the state/province hierarchy.
