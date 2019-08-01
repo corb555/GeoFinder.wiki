@@ -33,7 +33,7 @@ GeoFinder uses downloaded files rather than using an online API.  While this mak
 1. Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
   `pip install geofinder`  
 1. Run geofinder   
-	1. `geofinder`  
+  `geofinder`  
 1. GeoFinder will start up.  Click on the Config button.  
 1. Click on the geonames.org button and download allcountries.zip and install in the specified folder
 1. Add the countries you are interested in, as described below.  
