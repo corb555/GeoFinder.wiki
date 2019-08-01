@@ -5,12 +5,11 @@ GeoFinder validates all the place names in a GEDCOM genealogy file and adds thei
 ### Contents  
 [Overview](#overview)  
 [Installation](#installation)  
-[GeoUtil Usage](#geoutil)   
+[Config Tab Usage](#config)   
 [GeoFinder Usage](#geofinder)   
 [Matching Guidelines](#match)  
 [Normalization](#normalization)  
 [Notes](#notes)    
-[Launching Python](#python)   
 [Adding Missing Locations](#missing)  
 [Reporting Issues](#issues)
 
@@ -18,44 +17,34 @@ GeoFinder validates all the place names in a GEDCOM genealogy file and adds thei
 ## Overview  
 GeoFinder reads in a GEDCOM genealogy file and looks up each place using data from geonames.org.  It is used to help fix place name errors in large GEDCOM files and to fill in the latitude and longitude for any places that are found.  
 
-It reads through the GEDCOM file and presents each unknown place with error information and allows the user to edit the place including using wildcards to see if it is found.  Once the user accepts a fix, any subsequent cases of that error are automatically replaced with the fix.
+It reads through the GEDCOM file and presents each unknown place with error information and allows the user to edit the place including using wildcards to find a match.  Once the user accepts a fix, any subsequent cases of that error are automatically replaced with the fix.
 
-If no fix is apparent, the user can press “Skip” and the item will be skipped.  Any subsequent cases of that error will also be skipped.  
+If no fix is apparent, the user can press “Skip” and the item will be skipped.  Any subsequent cases will also be skipped.  
 
 The tool keeps a  file of all items to skip and all the items to  replace.  This allows you to re-run the process on any GEDCOM file and re-use any errors you have already found.  When working on a large file, you can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.
 
 The tool writes its output to a separate GEDCOM file, leaving the original file untouched.
 
-GeoFinder uses downloaded files rather than using an online API.  While this makes the initial installation slightly more involved, it runs much faster since it does not hit throttling that the free online services have.  The database is optimized for Genealogy and only includes relevant items including cemeteries, historic locations, and religious locations.
+GeoFinder uses downloaded files rather than using an online API.  While this makes the initial installation slightly more involved, it runs much faster since it does not hit throttling that the free online services have.  The database is optimized for Genealogy and only includes relevant locations including cemeteries, historic locations, and religious locations.
 
 <a name="installation"></a>
 ## Installation:
 
-1. In your home directory, create a folder named, “geoname_data”.   
-1. Go to [http://download.geonames.org/export/dump/](http://download.geonames.org/export/dump/).   Download and unzip the files below and place them in the "geonames_data" folder.  The allCountries.zip file is large (over 340 MB as zipfile and over 1.5 GB unzipped).    
-  
-* allCountries.zip  
-* alternateNamesV2.zip (optional but recommended)
+1. Download and install the GeoFinder package:  
+	1. Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
+	1. 'pip3 install geofinder'
+1. Run geofinder   
+	1. 'geofinder'  
+1. GeoFinder will start up.  Click on the Config button.  
+1. Click on the geonames.org button and download allcountries.zip and install in the specified folder
 
-1. Only place geoname.org files in the geoname_data folder!  If you place other files there, it will cause problems.  
-1. Download the package of GeoFinder python files:
-	1. Go to [https://github.com/corb555/GeoFinder](https://github.com/corb555/GeoFinder)
-	1. Click on "Clone or Download"
-	1. Click on "Download ZIP"
-	1. Create a folder for these and unzip the files. This must be a different folder than the geoname_data folder.
-1. Launch GeoUtil.py as described in the next section.
-
-<a name="geoutil"></a>
-## GeoUtil.py Usage  
-GeoUtil.py does the initial setup and also allows you to change configuration settings at any time. 
-  
-Launch GeoUtil.py from the command line:   
-      `python3 GeoUtil.py`  
-See [Launching Python](#python) below for more details.   
+<a name="config"></a>
+## GeoFinder Config Usage  
+The GeoFinder Config button does the initial setup and also allows you to change configuration settings at any time.   
         
-The following tabs are displayed.  After modifications, click on Exit - don't merely close the application!
+The following tabs are displayed.  After modifications, click on the Quit button - don't merely close the application!
     
-1. *Errors tab* - displays any configuration errors or missing files.  Fix any errors shown.  You will need to restart GeoUtil to re-verify the error status.   
+1. *Errors tab* - displays any configuration errors or missing files.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
 1. *Countries tab* - **You MUST select every country that you are interested in and click "add"**.  Any country not selected will have NO geoname data loaded. You can click on multiple countries and then click Add.  To remove countries from the list, click on the countries and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!
 1. *Skip List tab* - The skip list is a list of the places that you marked to skip in GeoFinder. If you had a place that you previously couldn’t resolve, and had selected "Skip", but you now know the correct name, you can delete it from the skiplist here and then re-run GeoFinder.py.  To remove items from the list, click on the items and then click on Remove. The list is blank until you have run GeoFinder and skipped items.  
 1. *Replace tab* - This is the list of all entries that you found successful fixes for.  The left shows the original entry and the right shows your update.  If you determine that a replacement was erroneous, you can delete it here. To remove items from the list, click on the items and then click on Remove.  The list is blank until you have run GeoFinder and replace some location names. 
@@ -66,8 +55,8 @@ The following tabs are displayed.  After modifications, click on Exit - don't me
 <a name="geofinder"></a>
 ## GeoFinder Usage:
 
-1. Launch GeoFinder.py from the command line.  See [Launching Python](#python) below for more details.   
-`python3 GeoFinder.py`
+1. Launch geofinder from the command line.    
+`geofinder`
 1.   The tool will read in all the geoname data files in the geonames_data folder.  The first time you do this  will take a few minutes to process allCountries and a few minutes for AlternateNames, but subsequent loads will be instantaneous.  
 1. Press Choose to select the GEDCOM file you want to work on.  Then press Open to open the GEDCOM file.  
 1. The tool presents error details for the first place that doesn't have an exact match. The user can edit the place in the entry box in the middle of the screen and click Verify.  If there is no exact match, any partial matches will be listed. If one of those is what you are looking for, click on it and then click Verify.
@@ -139,15 +128,6 @@ All text is normalized as follows both in the database and on lookup.  Any of th
 1. in the search window at the top, type in the latitude and longitude of the item to add.
 1. Right click on the location to add it.
 1. The new location will be in the geonames.org download within a day or two. You will need to re-download the allcountries.txt file.
-
-<a name="python"></a>
-## Launching Python
-If you are not familiar with the Windows command line or Mac Terminal, an easy way to run Python is to
-use Thonny 
-1. Download and install Thonny from [https://thonny.org/](https://thonny.org/)
-1. Launch Thonny
-1. File open GeoFinder.py
-1. Select Run / Run Current Script or click on Green run icon.
 
 <a name='issues'></a>
 ## Reporting Issues  
