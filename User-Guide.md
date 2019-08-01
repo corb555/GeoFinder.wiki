@@ -52,8 +52,6 @@ The following tabs are displayed.  After modifications, click on the Quit button
 1. *Replace tab* - This is the list of all entries that you found successful fixes for.  The left shows the original entry and the right shows your update.  If you determine that a replacement was erroneous, you can delete it here. To remove items from the list, click on the items and then click on Remove.  The list is blank until you have run GeoFinder and replace some location names. 
 2. *Features Tab* - Places in geonames.org are categorized into one of 645 feature codes. GeoFinder only reads in feature codes that would be useful for Genealogy and ignores others (such as Refinery). It will only read in an entry if it is in the Features list.  Normally you should not need to change this but if you find a key feature missing (for example if you have a lot of relatives that were born at Refineries), you can add the feature class here.  You can go to geonames.org to see a description of the feature codes.  If you run across a missing feature class that you think would be generally useful, please file an Issue to have it added as a default.
 
-![](https://github.com/corb555/GeoFinder/blob/master/docs/Setup%20Screen%20Shot%20.png)
-
 <a name="geofinder"></a>
 ## GeoFinder Usage:
 
@@ -68,9 +66,6 @@ The following tabs are displayed.  After modifications, click on the Quit button
 1. *Map Button* - Click on Map button to bring up a browser with a map of the matching place.  This button is only enabled when there is a match and GeoFinder has a lat/lon for mapping.
 1. *Skip Button* - If you are unable to find a fix for the locations,  press “Skip” and the item will be skipped.  Any subsequent cases of the error will also be skipped. If you later find a fix, run GeoUtil to remove the item from the Skip list.
 1. *Quit Button* - When working on a large file, you can stop at any time by pressing “quit”. Use the Quit button rather than clicking on the close in the title bar. When you restart, it will apply all the changes and bring you back to the last error. NOTE:  When you select quit, it will go through the remainder of the file and apply any global changes and may take a while before exiting.    When you restart, it will scan the GEDCOM file until it gets to the last item you worked on.  All updates to the GEDCOM file are written to a file name with "new.ged" appended.  
-
-![https://github.com/corb555/GeoFinder/blob/master/docs/GeoFinder.jpg](https://github.com/corb555/GeoFinder/blob/master/docs/GeoFinder.jpg)
-
 
 <a name="match"></a>
 ## Matching Guidelines:
