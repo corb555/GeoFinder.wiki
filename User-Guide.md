@@ -30,9 +30,8 @@ GeoFinder uses downloaded files rather than using an online API.  While this mak
 <a name="installation"></a>
 ## Installation:
 
-1. Download and install the GeoFinder package:  
-	1. Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
-	1. `pip install geofinder`  
+1. Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
+  `pip install geofinder`  
 1. Run geofinder   
 	1. `geofinder`  
 1. GeoFinder will start up.  Click on the Config button.  
