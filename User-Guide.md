@@ -84,8 +84,10 @@ The following tabs are displayed.  After modifications, click on the Quit button
 * Prefix -  When a match occurs, the "Prefix" section will include any items before the matched city.  It will be pre-pended to the match when the item is written out. E.g. 10 Downing St, London, England, United Kingdom, where 10 Downing St is an unverified Prefix.  The prefix section can contain anything.
 * If there is a prefix in the match, verify that GeoFinder matched what you expected and that the prefix does not include the city.  If the result is unintended, try deleting  commas to move the item from the prefix position to the city position.   
 * GeoFinder will list any items with a partial match of the place.  You can use the * wildcard character in the city name or other fields to help your search.  For example, "St Pauls, London, England" will not be found.  However, "St Paul*, London, England" will show a number of partial matches, including "St Paul's Cathedral".  If state/province is blank, it will show matches for the entire country. 
+* GeoFinder will first try an exact match with all the information.  It will then try removing the County, the state.  It will then try a wildcard search and then try a Soundex Double-Metaphone search.  These will be listed as "Partial Match"
 * GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name, particularly outside of North America and Western Europe.  Modern county names are used (this is particularly an issue for the UK).  
 * At the bottom of the screen you will see the persons name, date and event that the place refers to.  This can be helpful for tracking down incomplete place names. However, only use this for spelling changes.  DO NOT change the city based on researching the persons since this will do a GLOBAL place name replace.  For example if the city was London, England and you realized the person was actually in Manchester, England - change it in your Genealogy program, not here! Changing it here will change ALL place entries from London to Manchester.
+* The Event date is used to validate that the location name existed when the event occurred.  For example, if you list a birth of 1520 in Boston, Massachusetts, it will not match and will display, "DATE FILTERED".  Location dates are currently only checked for State/Province in US/Canada and are based on data from (https://en.wikipedia.org/wiki/List_of_North_American_settlements_by_year_of_foundation)
 * Beware of apostrophes.  These can easily throw off the match.  For example, you may need to enter St James's, not St James. To widen the search, replace the apostrophe section with with a wildcard.  For example, search for St Jame*
 
 <a name="normalization"></a>
@@ -100,9 +102,8 @@ All text is normalized as follows both in the database and on lookup.  Any of th
 1. County - ' County of X' is normalized to 'X County'  
 1. Township - ' Township of X' is normalized to 'X Township'  
 1. Cathedral - ' Cathedral of X' is normalized to 'X Cathedral'  
-1. grey and gray are treated as equivalent
-1. berg, burg, borg are treated as equivalent
 1. Hyphens - Hyphens and most punctuation are replaced with spaces.
+1. If no matches occur a "sounds-like" search will be done.
 
 <a name="notes"></a>
 ## Notes:
