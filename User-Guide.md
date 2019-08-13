@@ -8,7 +8,6 @@ GeoFinder validates all the place names in a GEDCOM genealogy file and adds thei
 [Config Tab Usage](#config)   
 [GeoFinder Usage](#geofinder)   
 [Matching Guidelines](#match)  
-[Normalization](#normalization)  
 [Notes](#notes)    
 [Adding Missing Locations](#missing)  
 [Reporting Issues](#issues)
@@ -17,11 +16,8 @@ GeoFinder validates all the place names in a GEDCOM genealogy file and adds thei
 ## Overview  
 GeoFinder reads in a GEDCOM genealogy file and looks up each place using data from geonames.org.  It is used to help fix place name errors in large GEDCOM files and to fill in the latitude and longitude for any places that are found.  
 
-It reads through the GEDCOM file and presents each unknown place with error information and allows the user to edit the place including using wildcards to find a match.  Once the user accepts a fix, any subsequent cases of that error are automatically replaced with the fix.
-
-If no fix is apparent, the user can press “Skip” and the item will be skipped.  Any subsequent cases will also be skipped.  
-
-The tool keeps a  file of all items to skip and all the items to  replace.  This allows you to re-run the process on any GEDCOM file and re-use any errors you have already found.  When working on a large file, you can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.
+It reads through the GEDCOM file and presents each unknown place with error information and allows the user to edit the place including using wildcards to find a match.  Any subsequent cases of that error are automatically replaced with the fix.  If no fix is apparent, the user can press “Skip” and the item will be skipped.  
+When working on a large file, you can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.
 
 The tool writes its output to a separate GEDCOM file, leaving the original file untouched.
 
@@ -42,22 +38,20 @@ GeoFinder uses downloaded files rather than using an online API.  While this mak
 
 <a name="config"></a>
 ## GeoFinder Config Usage  
-The GeoFinder Config button does the initial setup and also allows you to change configuration settings at any time.   
+The GeoFinder Config button does the initial setup and allows you to change configuration settings at any time.   
         
 The following tabs are displayed.  After modifications, click on the Quit button - don't merely close the application!
     
-1. *Errors tab* - displays any configuration errors or missing files.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
-1. *Countries tab* - **You MUST select every country that you are interested in and click "add"**.  Any country not selected will have NO geoname data loaded. You can click on multiple countries and then click Add.  To remove countries from the list, click on the countries and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!
-1. *Skip List tab* - The skip list is a list of the places that you marked to skip in GeoFinder. If you had a place that you previously couldn’t resolve, and had selected "Skip", but you now know the correct name, you can delete it from the skiplist here and then re-run GeoFinder.py.  To remove items from the list, click on the items and then click on Remove. The list is blank until you have run GeoFinder and skipped items.  
-1. *Replace tab* - This is the list of all entries that you found successful fixes for.  The left shows the original entry and the right shows your update.  If you determine that a replacement was erroneous, you can delete it here. To remove items from the list, click on the items and then click on Remove.  The list is blank until you have run GeoFinder and replace some location names. 
-2. *Features Tab* - Places in geonames.org are categorized into one of 645 feature codes. GeoFinder only reads in feature codes that would be useful for Genealogy and ignores others (such as Refinery). It will only read in an entry if it is in the Features list.  Normally you should not need to change this but if you find a key feature missing (for example if you have a lot of relatives that were born at Refineries), you can add the feature class here.  You can go to geonames.org to see a description of the feature codes.  If you run across a missing feature class that you think would be generally useful, please file an Issue to have it added as a default.
+1. *Errors tab* - displays any configuration errors.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
+1. *Countries tab* - **You must select every country that you are interested in and click "add"**. You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!
+1.  See Advanced for the description of the other tabs
 
 <a name="geofinder"></a>
 ## GeoFinder Usage:
 
 1. Launch geofinder from the command line.    
 `geofinder`
-1.   The tool will read in all the geoname data files in the geonames_data folder.  The first time you do this  will take a few minutes to process allCountries and a few minutes for AlternateNames, but subsequent loads will be instantaneous.  
+1.   The tool will read in all the geoname data files in the geonames_data folder.  The first time you do this  will take a 5 minutes to process allCountries and 5 minutes for AlternateNames, but subsequent loads will be instantaneous.  
 1. Press Choose to select the GEDCOM file you want to work on.  Then press Open to open the GEDCOM file.  
 1. The tool presents error details for the first place that doesn't have an exact match. The user can edit the place in the entry box in the middle of the screen and click Verify.  If there is no exact match, any partial matches will be listed. If one of those is what you are looking for, click on it and then click Verify.
 1. *Verify Button* - If there is an error, edit it to fix it.  Then press Verify to see if the new entry is found.  Repeat edit/verify until the item is found.  You can also press the "Enter" key to verify your edit rather than clicking on Verify.  If there is a list of Partial Matches, you can click on the one you want and then click Verify.  Ctl-Z will undo text edits and Ctl-Y will redo (even on the Mac you need to use Control, not Command).
@@ -69,7 +63,7 @@ The following tabs are displayed.  After modifications, click on the Quit button
 
 <a name="match"></a>
 ## Matching Guidelines:
-* The tool expects place entries to be in comma separated, hierarchical order with one of the formats below.  
+* The tool expects place entries to be in comma separated, hierarchical order in one of the formats below.  
   1. Country  
   1. State/Province, Country  
   1. County, State/Province, Country  
@@ -85,26 +79,18 @@ The following tabs are displayed.  After modifications, click on the Quit button
 * Prefix -  When a match occurs, the "Prefix" section will include any items before the matched city.  It will be pre-pended to the match when the item is written out. E.g. 10 Downing St, London, England, United Kingdom, where 10 Downing St is an unverified Prefix.  The prefix section can contain anything.
 * If there is a prefix in the match, verify that GeoFinder matched what you expected and that the prefix does not include the city.  If the result is unintended, try deleting  commas to move the item from the prefix position to the city position.   
 * Wildcards are supported.  You can use the * wildcard character in the city name or other fields to help your search.  For example, "St Pauls, London, England" will not be found.  However, "St Paul*, London, England" will show a number of partial matches, including "St Paul's Cathedral".  Try adding wildcards and leaving county and province and instead put 3 commas then country.  For example, "St Paul*,,,United Kingdom"
-* GeoFinder will first try an exact match with all the information.  It will then try removing the County, the state.  It will then try a wildcard search and then try a Soundex Double-Metaphone phonetic search which will help eliminate spelling errors.  These will be listed as "Partial Match"
-* GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name, particularly outside of North America and Western Europe.  Modern county names are used (this is particularly an issue for the UK).  
+* GeoFinder will first try an exact match with all the information.  It will then try removing the County, then the state.  It will then try a wildcard search and then try a Soundex Double-Metaphone phonetic search, which can help eliminate spelling errors.  
+* GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.  Modern county names are used (this is particularly an issue for the UK with the county name changes).  
 * At the bottom of the screen you will see the persons name, date and event that the place refers to.  This can be helpful for tracking down incomplete place names. However, DO NOT change the city based on researching the person since this will do a GLOBAL place name replace.  For example if the city was London, England and you realized the person was actually in Manchester, England - change it in your Genealogy program, not here! Changing it here will change ALL London entries from London to Manchester.
 * The Event date is used to validate that the location name existed when the event occurred.  For example, if you list a birth of 1520 in Boston, Massachusetts, it will display, "VERIFY DATE".  Location dates are currently only checked for State/Province in US/Canada and are based on data from (https://en.wikipedia.org/wiki/List_of_North_American_settlements_by_year_of_foundation)
 * Beware of apostrophes.  These can easily throw off the match.  For example, you may need to enter St James's, not St James. To widen the search, replace the apostrophe section with with a wildcard.  For example, search for St Jame*
 
-<a name="normalization"></a>
-## Text Normalization:    
-All text is normalized as follows both in the database and on lookup.  Any of the forms below will match.  The normalized form is used for output.  Title case is used for output (the first letter of each word is capitalized).
-1. All text is converted to lowercase (PaRIS will match paris)
-1. Multiple spaces are converted to single spaces  
-1. Leading and trailing spaces are removed  
-1. Commas are removed from city names and are only used to separate city, district2, district1, country.  
-1. Saint - ' St ' and ' St. ' is normalized to ' saint '  
-1. County - ' Co. ' is normalized to 'county '  In some cases this will erroneously convert Co. meaning Company.
-1. County - ' County of X' is normalized to 'X County'  
-1. Township - ' Township of X' is normalized to 'X Township'  
-1. Cathedral - ' Cathedral of X' is normalized to 'X Cathedral'  
-1. Hyphens - Hyphens and most punctuation are replaced with spaces.
-1. If no matches occur a "sounds-like" search will be done.
+<a name="advanced"></a>
+## Advanced Config Tabs
+
+1. *Skip List tab* - The skip list is a list of the places that you marked to skip in GeoFinder. If you had a place that you previously couldn’t resolve, and had selected "Skip", but you now know the correct name, you can delete it from the skiplist here and then re-run GeoFinder.py.  To remove items from the list, click on the items and then click on Remove. The list is blank until you have run GeoFinder and skipped items.  
+1. *Replace tab* - This is the list of all entries that you found successful fixes for.  The left shows the original entry and the right shows your update.  If you determine that a replacement was erroneous, you can delete it here. To remove items from the list, click on the items and then click on Remove.  The list is blank until you have run GeoFinder and replace some location names. 
+2. *Features Tab* - Places in geonames.org are categorized into one of 645 feature codes. GeoFinder only reads in feature codes that would be useful for Genealogy and ignores others (such as Refinery). It will only read in an entry if it is in the Features list.  Normally you should not need to change this but if you find a key feature missing (for example if you have a lot of relatives that were born at Refineries), you can add the feature class here.  You can go to geonames.org to see a description of the feature codes.  If you run across a missing feature class that you think would be generally useful, please file an Issue to have it added as a default.  
 
 <a name="notes"></a>
 ## Notes:
