@@ -27,7 +27,7 @@ The tool writes its output to a separate GEDCOM file, leaving the original file 
 
 GeoFinder uses downloaded files rather than using an online API.  While this makes the initial installation slightly more involved, it runs much faster since it does not hit throttling that the free online services have.  The database is optimized for Genealogy and only includes relevant locations including cemeteries, historic locations, and religious locations.
 
-![](geofinder/docs/"Geofinder screen.png")
+[](geofinder/docs/"Geofinder screen.png")
 
 <a name="installation"></a>
 ## Installation:
