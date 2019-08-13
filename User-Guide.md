@@ -1,5 +1,5 @@
 <a name="top"></a>
-# GeoFinder - v 0.1
+# GeoFinder - v 0.2
 GeoFinder validates all the place names in a GEDCOM genealogy file and adds their latitude/longitude.
 
 ### Contents  
