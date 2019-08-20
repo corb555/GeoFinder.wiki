@@ -1,6 +1,6 @@
 <a name="top"></a>
 # GeoFinder - v 0.2
-GeoFinder reads all the place names in a GEDCOM genealogy file, validates and corrects them and adds their latitude/longitude. For unrecognized places, it supports wildcard searches and phonetic searches from the 20M entry geoname.org database.
+GeoFinder reads the place names in a GEDCOM genealogy file, validates and corrects them and adds their latitude and longitude. For unrecognized places, it supports wildcard searches and phonetic searches from the 20M entry geoname.org database.
 
 ### Contents  
 [Features](#features)  
