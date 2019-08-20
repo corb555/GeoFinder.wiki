@@ -23,7 +23,7 @@ GeoFinder reads the place names in a GEDCOM genealogy file, validates and correc
 * Adds latitude/longitude 
 * Wildcard search
 * Phonetic search
-* Flags questionable items based on Event date for the US and Canada
+* Highlights locations in the US and Canada where the event date is before European settlement
 
 <a name="overview"></a>
 ## Overview  
