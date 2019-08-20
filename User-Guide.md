@@ -12,16 +12,27 @@ GeoFinder validates all the place names in a GEDCOM genealogy file and adds thei
 [Adding Missing Locations](#missing)  
 [Reporting Issues](#issues)
 
+<a name="features"></a>
+## Features
+* Rich place name database from geonames.org optimized for Genealogy including including cemeteries, historic locations, and religious locations.
+* Designed for correcting large GEDCOM files
+* Automatic matching wherever possible adds missing information such as missing state/province or county.
+* Output is to a new GEDCOM file
+* Adds latitude/longitude 
+* Wildcard search
+* Phonetic search
+* Flags questionable items based on Event date for the US and Canada
+
 <a name="overview"></a>
 ## Overview  
 GeoFinder reads in a GEDCOM genealogy file and looks up each place using data from geonames.org.  It is used to help fix place name errors in large GEDCOM files and to fill in the latitude and longitude for any places that are found.  
 
-It reads through the GEDCOM file and presents each unknown place with error information and allows the user to edit the place including using wildcards to find a match.  Any subsequent cases of that error are automatically replaced with the fix.  If no fix is apparent, the user can press “Skip” and the item will be skipped.  
-When working on a large file, you can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.
+It reads through the GEDCOM file and automatically matches places where possible and adds missing data such as county and lat/long.  For unmatched items, it presents each unknown place with error information and allows the user to edit the place including using wildcards to find a match.  Any subsequent cases of that error are automatically replaced with the fix.  If no fix is apparent, the user can press “Skip” and the item will be skipped.  
+You can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.
 
 The tool writes its output to a separate GEDCOM file, leaving the original file untouched.
 
-GeoFinder uses downloaded files rather than using an online API.  While this makes the initial installation slightly more involved, it runs much faster since it does not hit throttling that the free online services have.  The database is optimized for Genealogy and only includes relevant locations including cemeteries, historic locations, and religious locations.
+GeoFinder uses downloaded files from geonames.org rather than using an online API.  While this makes the initial installation slightly more involved, it runs much faster since it does not hit throttling that the free online services have.  The database is optimized for Genealogy and only includes relevant locations including cemeteries, historic locations, and religious locations.
 
 ![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/Geofinder_screen.png)
 <a name="installation"></a>
@@ -62,27 +73,18 @@ The following tabs are displayed.  After modifications, click on the Quit button
 1. *Quit Button* - When working on a large file, you can stop at any time by pressing “quit”. Use the Quit button rather than clicking on the close in the title bar. When you restart, it will apply all the changes and bring you back to the last error. NOTE:  When you select quit, it will go through the remainder of the file and apply any global changes and may take a while before exiting.    When you restart, it will scan the GEDCOM file until it gets to the last item you worked on.  All updates to the GEDCOM file are written to a file name with "new.ged" appended.  
 
 <a name="match"></a>
-## Matching Guidelines:
-* The tool expects place entries to be in comma separated, hierarchical order in one of the formats below.  
-  1. Country  
-  1. State/Province, Country  
-  1. County, State/Province, Country  
-  1. City, County, State/Province, Country 
+## Matching Guidelines:  
+* The ideal format for entries is a comma separated, hierarchical order:  
   1. Prefix, City, County, State/Province, Country 
-  1. City 
-  1. City, State/Province
-  1. City, Country
- 
-* State/Province and/or County can be left out but a comma should be used in their place.  
-* For the United Kingdom, the UK is the Country and, for example, England would be in the state/province hierarchy.
-* If no match is found, review the the entity type (city, county, province) that the match displayed.  If it is not the entity type you expected, either add or remove commas to get the right type.  For example Paris,France will result in: No Match for Provence='Paris'.  Paris,,,France will result in a match.
-* Prefix -  When a match occurs, the "Prefix" section will include any items before the matched city.  It will be pre-pended to the match when the item is written out. E.g. 10 Downing St, London, England, United Kingdom, where 10 Downing St is an unverified Prefix.  The prefix section can contain anything.
+* Parts of the hierarchy can be left out and GeoFinder will attempt to find the best match.  If there is no match, it will then try a wildcard search and then try a phonetic search to eliminate spelling errors.  
+* Wildcards are supported.  You can use the * wildcard character in the city name or other fields to help your search.  For example, "St Pauls, London, England" will not be found.  However, "St Paul*, London, England" will show a number of partial matches, including "St Paul's Cathedral".  Try adding wildcards and leaving county and province and instead put 3 commas then country.  For example, "St Paul*,,,United Kingdom"  
+* If no match is found, review the the entity type (city, county, province) that the match displayed.  If it is not the entity type you expected, either add or remove commas to get the right type.  For example  Paris,,,France for the city.
+* Prefix -  When a match occurs, the "Prefix" section will include any items before the matched city.  It will be pre-pended to the match when the item is written out. E.g. 10 Downing St, London, England, United Kingdom, where 10 Downing St is the Prefix.  The prefix section can contain anything.
 * If there is a prefix in the match, verify that GeoFinder matched what you expected and that the prefix does not include the city.  If the result is unintended, try deleting  commas to move the item from the prefix position to the city position.   
-* Wildcards are supported.  You can use the * wildcard character in the city name or other fields to help your search.  For example, "St Pauls, London, England" will not be found.  However, "St Paul*, London, England" will show a number of partial matches, including "St Paul's Cathedral".  Try adding wildcards and leaving county and province and instead put 3 commas then country.  For example, "St Paul*,,,United Kingdom"
-* GeoFinder will first try an exact match with all the information.  It will then try removing the County, then the state.  It will then try a wildcard search and then try a Soundex Double-Metaphone phonetic search, which can help eliminate spelling errors.  
+* For the United Kingdom, the UK is the Country and, for example, England would be in the state/province hierarchy.
 * GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.  Modern county names are used (this is particularly an issue for the UK with the county name changes).  
-* At the bottom of the screen you will see the persons name, date and event that the place refers to.  This can be helpful for tracking down incomplete place names. However, DO NOT change the city based on researching the person since this will do a GLOBAL place name replace.  For example if the city was London, England and you realized the person was actually in Manchester, England - change it in your Genealogy program, not here! Changing it here will change ALL London entries from London to Manchester.
-* The Event date is used to validate that the location name existed when the event occurred.  For example, if you list a birth of 1520 in Boston, Massachusetts, it will display, "VERIFY DATE".  Location dates are currently only checked for State/Province in US/Canada and are based on data from (https://en.wikipedia.org/wiki/List_of_North_American_settlements_by_year_of_foundation)
+* At the bottom of the screen you will see the persons name, date and event that the place refers to.  This can be helpful for tracking down incomplete place names. 
+* The Event date is used to validate that the location name existed when the event occurred.  For example, if you list a birth of 1520 in Boston, Massachusetts, it will display, "VERIFY DATE".  Location dates are currently checked for State/Province in US/Canada and are based on data from (https://en.wikipedia.org/wiki/List_of_North_American_settlements_by_year_of_foundation)
 * Beware of apostrophes.  These can easily throw off the match.  For example, you may need to enter St James's, not St James. To widen the search, replace the apostrophe section with with a wildcard.  For example, search for St Jame*
 
 <a name="advanced"></a>
