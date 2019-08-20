@@ -1,8 +1,9 @@
 <a name="top"></a>
 # GeoFinder - v 0.2
-GeoFinder validates all the place names in a GEDCOM genealogy file and adds their latitude/longitude.
+GeoFinder reads all the place names in a GEDCOM genealogy file, validates and corrects them and adds their latitude/longitude. For unrecognized places, it supports wildcard searches and phonetic searches from the 20M entry geoname.org database.
 
 ### Contents  
+[Features](#features)
 [Overview](#overview)  
 [Installation](#installation)  
 [Config Tab Usage](#config)   
@@ -25,14 +26,10 @@ GeoFinder validates all the place names in a GEDCOM genealogy file and adds thei
 
 <a name="overview"></a>
 ## Overview  
-GeoFinder reads in a GEDCOM genealogy file and looks up each place using data from geonames.org.  It is used to help fix place name errors in large GEDCOM files and to fill in the latitude and longitude for any places that are found.  
+GeoFinder reads a GEDCOM file and looks up each place using data from geonames.org.  It is used to help fix place name errors in large GEDCOM files and to fill in the latitude and longitude for any places that are found.  
 
 It reads through the GEDCOM file and automatically matches places where possible and adds missing data such as county and lat/long.  For unmatched items, it presents each unknown place with error information and allows the user to edit the place including using wildcards to find a match.  Any subsequent cases of that error are automatically replaced with the fix.  If no fix is apparent, the user can press “Skip” and the item will be skipped.  
-You can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.
-
-The tool writes its output to a separate GEDCOM file, leaving the original file untouched.
-
-GeoFinder uses downloaded files from geonames.org rather than using an online API.  While this makes the initial installation slightly more involved, it runs much faster since it does not hit throttling that the free online services have.  The database is optimized for Genealogy and only includes relevant locations including cemeteries, historic locations, and religious locations.
+You can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.  The tool writes its output to a separate GEDCOM file, leaving the original file untouched.
 
 ![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/Geofinder_screen.png)
 <a name="installation"></a>
@@ -43,7 +40,9 @@ GeoFinder uses downloaded files from geonames.org rather than using an online AP
 1. Run geofinder   
   `geofinder`  
 1. GeoFinder will start up.  Click on the Config button.  
-1. Click on the geonames.org button and download allcountries.zip and install in the specified folder
+1. Click on the geonames.org button and download the files below and install in the specified folder  
+*  allcountries.zip  
+*  alternateNamesV2.txt (optional but recommended)  
 1. Add the countries you are interested in, as described below.  
 1. Click on Quit and restart geofinder.  
 
@@ -54,7 +53,7 @@ The GeoFinder Config button does the initial setup and allows you to change conf
 The following tabs are displayed.  After modifications, click on the Quit button - don't merely close the application!
     
 1. *Errors tab* - displays any configuration errors.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
-1. *Countries tab* - **You must select every country that you are interested in and click "add"**. You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!
+1. *Countries tab* - ** Select every country that you are interested in and click "add"**. You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!
 1.  See Advanced for the description of the other tabs
 
 <a name="geofinder"></a>
@@ -62,7 +61,7 @@ The following tabs are displayed.  After modifications, click on the Quit button
 
 1. Launch geofinder from the command line.    
 `geofinder`
-1.   The tool will read in all the geoname data files in the geonames_data folder.  The first time you do this  will take a 5 minutes to process allCountries and 5 minutes for AlternateNames, but subsequent loads will be instantaneous.  
+1.   The tool will read in the geoname data files.  The first time you do this it will take about 5-10 minutes to process allCountries and 5-10 minutes for AlternateNames. Subsequent loads will be instantaneous.  
 1. Press Choose to select the GEDCOM file you want to work on.  Then press Open to open the GEDCOM file.  
 1. The tool presents error details for the first place that doesn't have an exact match. The user can edit the place in the entry box in the middle of the screen and click Verify.  If there is no exact match, any partial matches will be listed. If one of those is what you are looking for, click on it and then click Verify.
 1. *Verify Button* - If there is an error, edit it to fix it.  Then press Verify to see if the new entry is found.  Repeat edit/verify until the item is found.  You can also press the "Enter" key to verify your edit rather than clicking on Verify.  If there is a list of Partial Matches, you can click on the one you want and then click Verify.  Ctl-Z will undo text edits and Ctl-Y will redo (even on the Mac you need to use Control, not Command).
@@ -70,14 +69,14 @@ The following tabs are displayed.  After modifications, click on the Quit button
 1. *Search Button* - Click on Search to bring up an Internet search for the entry.
 1. *Map Button* - Click on Map button to bring up a browser with a map of the matching place.  This button is only enabled when there is a match and GeoFinder has a lat/lon for mapping.
 1. *Skip Button* - If you are unable to find a fix for the locations,  press “Skip” and the item will be skipped.  Any subsequent cases of the error will also be skipped. If you later find a fix, run GeoUtil to remove the item from the Skip list.
-1. *Quit Button* - When working on a large file, you can stop at any time by pressing “quit”. Use the Quit button rather than clicking on the close in the title bar. When you restart, it will apply all the changes and bring you back to the last error. NOTE:  When you select quit, it will go through the remainder of the file and apply any global changes and may take a while before exiting.    When you restart, it will scan the GEDCOM file until it gets to the last item you worked on.  All updates to the GEDCOM file are written to a file name with "new.ged" appended.  
+1. *Quit Button* - When working on a large file, you can stop at any time by pressing “quit”. Use the Quit button rather than clicking on the close in the title bar. When you restart, it will apply all the changes and bring you back to the last error. NOTE:  When you select quit, it will go through the remainder of the file and apply any global changes and may take a while before exiting.    When you restart, it will scan the GEDCOM file until it gets to the last item you worked on.  All updates to the GEDCOM file are written to a file name with ".new.ged" appended.  
 
 <a name="match"></a>
 ## Matching Guidelines:  
 * The ideal format for entries is a comma separated, hierarchical order:  
   1. Prefix, City, County, State/Province, Country 
 * Parts of the hierarchy can be left out and GeoFinder will attempt to find the best match.  If there is no match, it will then try a wildcard search and then try a phonetic search to eliminate spelling errors.  
-* Wildcards are supported.  You can use the * wildcard character in the city name or other fields to help your search.  For example, "St Pauls, London, England" will not be found.  However, "St Paul*, London, England" will show a number of partial matches, including "St Paul's Cathedral".  Try adding wildcards and leaving county and province and instead put 3 commas then country.  For example, "St Paul*,,,United Kingdom"  
+* Wildcards are supported.  You can use * wildcard characters anywhere in the city name or other fields to help your search.  For example, "St Pauls, London, England" will not be found.  However, "St Paul*, London, England" will show a number of partial matches, including "St Paul's Cathedral".  Try adding wildcards and leaving county and province and instead put 3 commas then country.  For example, "St Paul*,,,United Kingdom"  
 * If no match is found, review the the entity type (city, county, province) that the match displayed.  If it is not the entity type you expected, either add or remove commas to get the right type.  For example  Paris,,,France for the city.
 * Prefix -  When a match occurs, the "Prefix" section will include any items before the matched city.  It will be pre-pended to the match when the item is written out. E.g. 10 Downing St, London, England, United Kingdom, where 10 Downing St is the Prefix.  The prefix section can contain anything.
 * If there is a prefix in the match, verify that GeoFinder matched what you expected and that the prefix does not include the city.  If the result is unintended, try deleting  commas to move the item from the prefix position to the city position.   
@@ -99,11 +98,7 @@ The following tabs are displayed.  After modifications, click on the Quit button
 * This is untested software.  VERY carefully compare the output file to the original before using it. If you find a problem, please report an issue here:  
 [Report Issue](https://github.com/corb555/GeoFinder/issues)  
 * Read the usage terms at geonames.org and send them a contribution to help keep their amazing system going if you think their work is worthwhile.
-* For recognized places, the tool will add the lat / longitude using the GEDCOM 5.5.1 MAP notation.  Not all Genealogy systems support 5.5.1 or the MAP entry, however it is normally supported.
-* If the entry already had a lat / long, it will be replaced by the new entry.
-* GeoFinder reads the file using the UTF-8 character set.  If the file is in another format (e.g. Latin-1), any unrecognized characters will be replaced with a diamond.  You should delete the diamond and replace it with your best guess.
-* You may notice a folder named "cache" created in the geonames_data folder.  This folder contains cached data files that GeoFinder uses.  You should not modify these files.
-* GeoFinder is not affiliated with or endorsed by geonames.org   
+* You may notice a folder named "cache" created in the geonames_data folder.  This folder contains cached data files that GeoFinder uses.  You should not modify these files. 
 
 <a name='missing'></a>
 ## Adding Missing Locations
