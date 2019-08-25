@@ -36,7 +36,9 @@ You can stop at any time and when you restart, it will apply all the changes and
 <a name="installation"></a>
 ## Installation:
 
-1. Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
+1. If you are on Windows, you will first need to install Python.  See instructions here:  
+[Python Installation for Windows](https://docs.python.org/3/using/windows.html)
+1.  Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
   `pip install geofinder`  
 1. Run geofinder   
   `geofinder`  
