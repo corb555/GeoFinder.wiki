@@ -53,11 +53,14 @@ You can stop at any time and when you restart, it will apply all the changes and
 ## GeoFinder Config Usage  
 The GeoFinder Config button does the initial setup and allows you to change configuration settings at any time. 
 Start up GeoFinder and select Config from the startup screen.  
+
+![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/startup_screen.png)
      
 The following tabs are displayed.  After modifications, click on the Quit button - don't merely close the application!
     
 1. *Errors tab* - displays any configuration errors.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
 1. *Countries tab* - ** Select every country that you are interested in and click "add"**. You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!
+![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/country_tab.png)
 1.  See Advanced for the description of the other tabs
 
 <a name="geofinder"></a>
