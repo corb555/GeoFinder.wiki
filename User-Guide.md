@@ -43,7 +43,7 @@ You can stop at any time and when you restart, it will apply all the changes and
 1. Run geofinder   
   `geofinder`  
 1. GeoFinder will start up.  Click on the Config button.  
-1. Click on the geonames.org button or go to [geonames.org](https://download.geonames.org/export/dump/) and download the files below and install in the specified folder  
+1. Click on the geonames.org button or go to [geonames.org](https://download.geonames.org/export/dump/) and download the files below, unzip them and install in the specified folder  
 *  allcountries.zip  
 *  alternateNamesV2.txt (optional but recommended)  
 1. Add the countries you are interested in, as described below.  
@@ -51,8 +51,9 @@ You can stop at any time and when you restart, it will apply all the changes and
 
 <a name="config"></a>
 ## GeoFinder Config Usage  
-The GeoFinder Config button does the initial setup and allows you to change configuration settings at any time.   
-        
+The GeoFinder Config button does the initial setup and allows you to change configuration settings at any time. 
+Start up GeoFinder and select Config from the startup screen.  
+     
 The following tabs are displayed.  After modifications, click on the Quit button - don't merely close the application!
     
 1. *Errors tab* - displays any configuration errors.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
