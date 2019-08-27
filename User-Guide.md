@@ -39,7 +39,7 @@ You can stop at any time and when you restart, it will apply all the changes and
 1. If you are on Windows, you will first need to install Python.  See instructions here:  
 [Python Installation for Windows](https://docs.python.org/3/using/windows.html)
 1.  Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
-  `pip install geofinder`  
+  `pip install geofinder --upgrade`  
 1. Run geofinder   
   `geofinder`  
 1. GeoFinder will start up.  Click on the Config button.  
