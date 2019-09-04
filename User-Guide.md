@@ -36,12 +36,14 @@ You can stop at any time and when you restart, it will apply all the changes and
 <a name="installation"></a>
 ## Installation:
 
-Prerequisites Python 3.6 or higher
+**Prerequisites Python 3.6 or higher**  
 
 1. If you are on Windows, you will first need to install Python. Select the option to add all programs to the PATH in the Python setup dialog.  See instructions here:  
 [Python Installation for Windows](https://docs.python.org/3/using/windows.html)
-1.  Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
-  `pip install geofinder --upgrade`  
+1.  Windows/Mac: Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
+  `pip3 install geofinder --upgrade`  
+1.  Linux: Bring up the Terminal (Linux) and type:   
+  `sudo pip3 install geofinder --upgrade`  
 1. Run geofinder   
   `geofinder`  
 1. GeoFinder will start up.  Click on the Config button.  
