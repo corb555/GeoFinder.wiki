@@ -15,15 +15,15 @@ GeoFinder reads the place names in a GEDCOM genealogy file, validates and correc
 
 <a name="features"></a>
 ## Features
-* Rich place name database from geonames.org optimized for Genealogy including cemeteries, historic locations, and religious locations.
+* Rich global place name database from geonames.org optimized for Genealogy including cemeteries, historic locations, and religious locations.
 * Designed for correcting large GEDCOM files
 * Automatic matching wherever possible adds missing information such as missing state/province or county.
-* Standardizes placenames
+* Standardizes place names
 * Output is to a new GEDCOM file
 * Adds latitude/longitude 
 * Wildcard search
 * Phonetic search
-* Highlights locations in the US and Canada where the event date is before European settlement
+* Highlights locations where the event date is before European settlement (only supported for the US and Canada)
 
 <a name="overview"></a>
 ## Overview  
@@ -63,7 +63,7 @@ Start up GeoFinder and select Config from the startup screen.
 The following tabs are displayed.  After modifications, click on the Quit button - don't merely close the application!
     
 1. *Errors tab* - displays any configuration errors.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
-1. *Countries tab* - ** Select every country in the bottom pane that you are interested in and click "add"**. You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries in the top pane and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!
+1. *Countries tab* - Select every country in the bottom pane that you are interested in and click "add". You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries in the top pane and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!
 ![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/country_tab.png)
 1.  See Advanced for the description of the other tabs
 
