@@ -21,8 +21,8 @@ GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, valida
 * Standardizes place names
 * Output is to a new GEDCOM (or Gramps XML) file. The original file is not touched.
 * Adds latitude/longitude 
-* Wildcard search
-* Phonetic search
+* Wildcard search of place database
+* Phonetic search of place database
 * Highlights locations where the event date is before European settlement (only supported for the US and Canada, only for GEDCOM files)
 
 <a name="overview"></a>
@@ -63,7 +63,7 @@ Start up GeoFinder and select Config from the startup screen.
 The following tabs are displayed.  After modifications, click on the Quit button - don't merely close the application!
     
 1. *Errors tab* - displays any configuration errors.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
-1. *Countries tab* - Select every country in the bottom pane that you are interested in and click "add". You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries in the top pane and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!
+1. *Countries tab* - Select every country in the bottom pane that you are interested in and click "add". You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries in the top pane and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!  Changing the country list will cause GeoFinder to rebuild the geonames database.
 ![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/country_tab.png)
 1.  See Advanced for the description of the other tabs
 
@@ -93,6 +93,7 @@ The following tabs are displayed.  After modifications, click on the Quit button
 * If there is a prefix in the match, verify that GeoFinder matched what you expected and that the prefix does not include the city.  If the result is unintended, try deleting  commas to move the item from the prefix position to the city position.   
 * For the United Kingdom, the UK is the Country and, for example, England would be in the state/province hierarchy.
 * GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.  Modern county names are used (this is particularly an issue for the UK with the county name changes). 
+  
 * GEDCOM only features, not supported for Gramps XML:   
 * At the bottom of the screen you will see the persons name, date and event that the place refers to .  This can be helpful for tracking down incomplete place names. 
 * The Event date is used to validate that the location name existed when the event occurred.  For example, if you list a birth of 1520 in Boston, Massachusetts, it will display, "VERIFY DATE".  Location dates are currently checked for State/Province in US/Canada and are based on data from (https://en.wikipedia.org/wiki/List_of_North_American_settlements_by_year_of_foundation)
@@ -103,8 +104,8 @@ The following tabs are displayed.  After modifications, click on the Quit button
 
 1. *Skip List tab* - The skip list is a list of the places that GeoFinder was unable to match and you marked to skip (write out as-is). If you had selected "Skip", but you now know the correct name, you can delete it from the skiplist here and then re-run GeoFinder.py to fix it.  To remove items from the list, click on the items and then click on Remove. You can control-click to select multiple items to remove.  The list is blank until you have run GeoFinder and skipped items. Be sure to click the "Remove" button before quitting. 
 1. *Replace tab* - This is the list of all entries that you found fixes for.  The left shows the original entry and the right shows your update.  If you determine that a replacement was erroneous, you can delete it here. To remove items from the list, click on the items and then click on Remove.  You can control-click to select multiple items to remove.  The list is blank until you have run GeoFinder and skipped items. Be sure to click the "Remove" button before quitting. 
-2. *Features Tab* - Places in geonames.org are categorized into one of 645 feature codes (village, harbor, etc). GeoFinder only reads in feature codes that would be useful for Genealogy and ignores others (such as Refinery). It will only read in an entry if it is in the Features list.  Normally you should not need to change this but if you find a key feature missing (for example if you have a lot of relatives that were born at Refineries), you can add the feature class here.  You can go to geonames.org to see a description of the feature codes.  If you run across a missing feature class that you think would be generally useful, please file an Issue to have it added as a default.  
-3. *Languages Tab* - The AlternateNamesV2.txt file has alternative place names in various languages.  Only the languages listed in this tab will be loaded.  Enter the ISO 2 letter language code  in the bottom pane that you are interested in and click "add".   To remove items from the list, click on the items in the top pane and then click on Remove.  Note that this only effects alternate names.  The main database will still contain English names.
+2. *Features Tab* - Places in geonames.org are categorized into one of 645 feature codes (village, harbor, etc). GeoFinder only reads in feature codes that would be useful for Genealogy and ignores others (such as Refinery). It will only read in an entry if it is in the Features list.  Normally you should not need to change this but if you find a key feature missing (for example if you have a lot of relatives that were born at Refineries), you can add the feature class here.  You can go to geonames.org to see a description of the feature codes.  If you run across a missing feature class that you think would be generally useful, please file an Issue to have it added as a default.  Changing this will cause GeoFinder to rebuild the geonames database.
+3. *Languages Tab* - The AlternateNamesV2.txt file has alternative place names in various languages.  Only the languages listed in this tab will be loaded.  Enter the ISO 2 letter language code  in the bottom pane that you are interested in and click "add".   To remove items from the list, click on the items in the top pane and then click on Remove.  Note that this only effects alternate names.  The main database will still contain English names. Changing this will cause GeoFinder to rebuild the geonames database.
 
 <a name="notes"></a>
 ## Notes:
