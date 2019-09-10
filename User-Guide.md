@@ -1,6 +1,6 @@
 <a name="top"></a>
-# GeoFinder - v 0.3
-GeoFinder reads the place names in a GEDCOM genealogy file, validates and corrects them and adds their latitude and longitude. For unrecognized places, it supports wildcard searches and phonetic searches from the 20M entry geoname.org database.
+# GeoFinder - v 0.4
+GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, validates and corrects them and adds their latitude and longitude. For unrecognized places, it supports wildcard searches and phonetic searches from the 20M entry geoname.org database.
 
 ### Contents  
 [Features](#features)  
@@ -16,10 +16,10 @@ GeoFinder reads the place names in a GEDCOM genealogy file, validates and correc
 <a name="features"></a>
 ## Features
 * Rich global place name database from geonames.org optimized for Genealogy including cemeteries, historic locations, and religious locations.
-* Designed for correcting large GEDCOM files
+* Designed for correcting large files
 * Automatic matching wherever possible adds missing information such as missing state/province or county.
 * Standardizes place names
-* Output is to a new GEDCOM file
+* Output is to a new GEDCOM (or Gramps XML) file. The original file is not touched.
 * Adds latitude/longitude 
 * Wildcard search
 * Phonetic search
@@ -27,10 +27,10 @@ GeoFinder reads the place names in a GEDCOM genealogy file, validates and correc
 
 <a name="overview"></a>
 ## Overview  
-GeoFinder reads a GEDCOM file and looks up each place using data from geonames.org.  It is used to help fix place name errors in large GEDCOM files and to fill in the latitude and longitude for any places that are found.  
+GeoFinder reads a GEDCOM or Gramps XML file and looks up each place using data from geonames.org.  It is used to help fix place name errors in large files and to fill in the latitude and longitude for any places that are found.  
 
-It reads through the GEDCOM file and automatically matches places where possible and adds missing data such as county and lat/long.  For unmatched items, it presents each unknown place with error information and allows the user to edit the place including using wildcards to find a match.  Any subsequent cases of that error are automatically replaced with the fix.  If no fix is apparent, the user can press “Skip” and the item will be skipped.  
-You can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.  The tool writes its output to a separate GEDCOM file, leaving the original file untouched.
+It reads through the file and automatically matches places where possible and adds missing data such as county and lat/long.  For unmatched items, it presents each unknown place with error information and allows the user to edit the place including using wildcards to find a match.  Any subsequent cases of that error are automatically replaced with the fix.  If no fix is apparent, the user can press “Skip” and the item will be skipped.  
+You can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.  The tool writes its output to a separate file, leaving the original file untouched.
 
 ![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/Geofinder_screen.png)
 <a name="installation"></a>
@@ -73,14 +73,14 @@ The following tabs are displayed.  After modifications, click on the Quit button
 1. Launch geofinder from the command line.    
 `geofinder`
 1.   The tool will read in the geoname data files.  The first time you do this it will take about 5-10 minutes to process allCountries and 5-10 minutes for AlternateNames. Subsequent loads will be instantaneous.  
-1. Press Choose to select the GEDCOM file you want to work on.  Then press Open to open the GEDCOM file.  
+1. Press Choose to select the file you want to work on.  Then press Open to open the file.  GEDCOM files must end in .ged.  Gramps files must end in .gramps and must be uncompressed (and not media packages).
 1. The tool presents error details for the first place that doesn't have an exact match. The user can edit the place in the entry box in the middle of the screen and click Verify.  If there is no exact match, any partial matches will be listed. If one of those is what you are looking for, click on it and then click Verify.
 1. *Verify Button* - If there is an error, edit it to fix it.  Then press Verify to see if the new entry is found.  Repeat edit/verify until the item is found.  You can also press the "Enter" key to verify your edit rather than clicking on Verify.  If there is a list of Partial Matches, you can click on the one you want and then click Verify.  Ctl-Z will undo text edits and Ctl-Y will redo (even on the Mac you need to use Control, not Command).  See Matching Guidelines below for further help.
 1. *Save Button* - Once the item is found (Match!),  press “Save”.  That item will be updated with your new entry and any subsequent cases of the error will be automatically replaced with that fix. When a match is found, review the details carefully before clicking save.  Once Save or Skip is pressed, the utility will scan for the next place with an error.  
 1. *Search Button* - Click on Search to bring up an Internet search for the entry.
 1. *Map Button* - Click on Map button to bring up a browser with a map of the matching place.  This button is only enabled when there is a match and GeoFinder has a lat/lon for mapping.
 1. *Skip Button* - If you are unable to find a fix for the locations,  press “Skip” and the item will be skipped.  Any subsequent cases of the error will also be skipped. If you later find a fix, run GeoUtil to remove the item from the Skip list.
-1. *Quit Button* -  You can stop at any time by pressing “quit”. Use the Quit button rather than clicking on the close in the title bar. When you select quit, it will go through the remainder of the file and apply any global changes and write out the full GEDCOM file.  This takes about a minute before exiting (on a 3000 person file).    When you restart, GeoFinder will scan the GEDCOM file and bring you to the last item you worked on.  All updates to the GEDCOM file are written to a file name with ".new.ged" appended.  
+1. *Quit Button* -  You can stop at any time by pressing “quit”.  When you select quit, it will ask whether you want to save the new output file or quit immediately.  In either case your work is preserved.  If you choose to create an output file, Geofinder will go through the remainder of the file and apply any global changes and write out the full GEDCOM/Gramps file.  This takes about a minute before exiting (on a 3000 person file).    When you restart, GeoFinder will scan the GEDCOM file and bring you to the last item you worked on.  All updates to the file are written to a file name with ".new.ged" appended (or .new.gramps for Gramps files).   
 
 <a name="match"></a>
 ## Matching Guidelines:  
