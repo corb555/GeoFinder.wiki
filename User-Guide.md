@@ -23,7 +23,7 @@ GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, valida
 * Adds latitude/longitude 
 * Wildcard search
 * Phonetic search
-* Highlights locations where the event date is before European settlement (only supported for the US and Canada)
+* Highlights locations where the event date is before European settlement (only supported for the US and Canada, only for GEDCOM files)
 
 <a name="overview"></a>
 ## Overview  
@@ -92,10 +92,11 @@ The following tabs are displayed.  After modifications, click on the Quit button
 * Prefix -  When a match occurs, the "Prefix" section will include any items before the matched city.  It will be pre-pended to the match when the item is written out. E.g. 10 Downing St, London, England, United Kingdom, where 10 Downing St is the Prefix.  The prefix section can contain anything.
 * If there is a prefix in the match, verify that GeoFinder matched what you expected and that the prefix does not include the city.  If the result is unintended, try deleting  commas to move the item from the prefix position to the city position.   
 * For the United Kingdom, the UK is the Country and, for example, England would be in the state/province hierarchy.
-* GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.  Modern county names are used (this is particularly an issue for the UK with the county name changes).  
-* At the bottom of the screen you will see the persons name, date and event that the place refers to.  This can be helpful for tracking down incomplete place names. 
+* GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.  Modern county names are used (this is particularly an issue for the UK with the county name changes). 
+* GEDCOM only features, not supported for Gramps XML:   
+* At the bottom of the screen you will see the persons name, date and event that the place refers to .  This can be helpful for tracking down incomplete place names. 
 * The Event date is used to validate that the location name existed when the event occurred.  For example, if you list a birth of 1520 in Boston, Massachusetts, it will display, "VERIFY DATE".  Location dates are currently checked for State/Province in US/Canada and are based on data from (https://en.wikipedia.org/wiki/List_of_North_American_settlements_by_year_of_foundation)
-* Beware of apostrophes.  These can easily throw off the match.  For example, you may need to enter St James's, not St James. To widen the search, replace the apostrophe section with with a wildcard.  For example, search for St Jame*
+
 
 <a name="advanced"></a>
 ## Advanced Config Tabs
