@@ -71,7 +71,7 @@ The following tabs are displayed.  After modifications, click on the Quit button
 ## GeoFinder Usage:
 
 1. Launch geofinder from the command line.    
-`geofinder`
+`geofinder`  
 **First Time ** 
 1.   The tool will read in the geoname data files and create a geonames database.  The first time you do this it will take about 5-10 minutes to process allCountries and 5-10 minutes for AlternateNames. Subsequent startup will be instantaneous.  
 1. Press Choose to select the exported file you want to work on.  (You will need to use your Ancestry software and export a Gedcom file (or Gramps if you are using Gramps).  GEDCOM export files must end in .ged.  Gramps export files must end in .gramps and must be uncompressed and not media packages.  You only need choose the filename once unless you want to switch to a different ancestry tree.
