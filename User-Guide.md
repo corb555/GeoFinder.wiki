@@ -30,7 +30,7 @@ GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, valida
 GeoFinder reads a GEDCOM or Gramps XML export file and looks up each place using data from geonames.org.  It is used to help fix place name errors in large files and to fill in the latitude and longitude for any places that are found.  
 
 It reads through the file and automatically matches places where possible and adds missing data such as county and lat/long.  For unmatched items, it presents each unknown place with error information and allows the user to edit the place including using wildcards to find a match.  Any subsequent cases of that error are automatically replaced with the fix.  If no fix is apparent, the user can press “Skip” and the item will be skipped.  
-You can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.  All your changes are kept in a separate file so you can work over multiple days or weeks.  When you are happy with your changes you can then generate a file for importing to Gedcom / Gramps.
+You can stop at any time and when you restart, it will apply all the changes and bring you back to the last error you encountered.  All your changes are kept in a separate file so you can work over multiple days or weeks.  When you are happy with your changes you can then generate a file for importing back to your Gedcom or Gramps ancestry software.
 
 ![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/Geofinder_screen.png)
 <a name="installation"></a>
@@ -75,7 +75,7 @@ The following tabs are displayed.  After modifications, click on the Quit button
   
 **First Time**  
 1.   The tool will read in the geoname data files and create a geonames database.  The first time you do this it will take about 5-10 minutes to process allCountries and 5-10 minutes for AlternateNames. Subsequent startup will be instantaneous.  
-1. Press Choose to select the exported file you want to work on.  (You will need to use your Ancestry software and export a Gedcom file (or Gramps if you are using Gramps).  GEDCOM export files must end in .ged.  Gramps export files must end in .gramps and must be uncompressed and not media packages.  You only need to choose the filename once unless you want to switch to a different ancestry tree.
+1. Press Choose to select the exported file you want to work on.  (You will need to use your Ancestry software to export a Gedcom file (or Gramps file if you are using Gramps).  GEDCOM export files must end in .ged.  Gramps export files must end in .gramps and must be uncompressed and not media packages.  You only need to choose the filename once unless you want to switch to a different ancestry tree.
 
 **Normal Workflow**  
 1. Press Open to open the export file.
@@ -86,7 +86,7 @@ The following tabs are displayed.  After modifications, click on the Quit button
 1. *Map Button* - Click on Map button to bring up a browser with a map of the matching place.  This button is only enabled when there is a match and GeoFinder has a lat/lon for mapping.
 1. *Skip Button* - If you are unable to find a fix for the locations,  press “Skip” and the item will be skipped.  Any subsequent cases of the error will also be skipped. If you later find a fix, run GeoUtil to remove the item from the Skip list.
 1. *Quit Button* -  You can stop at any time by pressing “quit”.  When you select quit, it will ask whether you want to quit immediately or generate a file for importing into Gedcom/Gramps.  In either case your work is preserved.  The next time you start GeoFinder it will scan the GEDCOM/Gramps export file, apply all your changes and bring you to the last item you worked on.  
-1. If you choose to create a file for importing to Ancestry software, Geofinder will go through the remainder of the file and apply any global changes and write out the full GEDCOM/Gramps file for importing to your Ancestry software.  This takes about a minute before exiting on a 3000 person file.  IMPORTANT - If you have been using GeoFinder and have also been making changes in your Ancestry software, be sure to do a new export from the Ancestry file and open that in GeoFinder to create an up to date file for importing.  If your not sure, it is always a good idea to do a new export from your Ancestry software and use that with GeoFinder.  All your previous changes will be used for the new export.
+1. If you choose to create a file for importing to Ancestry software, Geofinder will go through the remainder of the file and apply any global changes and write out the full GEDCOM/Gramps file for importing back to your Ancestry software.  This takes about a minute before exiting on a 3000 person file.  IMPORTANT - If you have been using GeoFinder and have also been making changes in your Ancestry software, be sure to do a new export from the Ancestry software, open that in GeoFinder and create an up to date file for importing.  If you're not sure if your file is up to date, it is always a good idea to do a new export from your Ancestry software and use that with GeoFinder.  All your previous changes will be used for the new export.
   
 
 <a name="match"></a>
