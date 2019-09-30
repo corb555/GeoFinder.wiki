@@ -157,7 +157,7 @@ ADM1 - State/Province
 ADM2 - County  
 ADM3 - Township   
 ADM4 - Precinct 
-ADMF - 
+ADMF - Administrative Facility
 CH - Church   
 CSTL - Castle 
 CMTY - Cemetery  
@@ -171,18 +171,19 @@ MT - Mount/Mountain
 MUS - Museum   
 PAL - Palace  
 PPL - Populated Location - Town  
-PPLA - Populated Location - Administrative  
-PPLA2 -  
-PPLA3 -  
-PPLA4 -  
-PPLC -  
-PPLG -  
-PPLH -  
+PPLA - Populated Location - Administrative1  
+PPLA2 -  Populated Location - Administrative2  
+PPLA3 -  Populated Location - Administrative3  
+PPLA4 -  Populated Location - Administrative4  
+PPLC -  Capital
+PPLG -  Seat of Government
+PPLH -  Historical
 PPLL - Populated Location - Village  
 PPLQ - Populated Location - Historical  
-PPLX -   
+PPLX - Neighborhood
 PRK - Park  
-PRN -  
+PRN - Prison  
+PRSH - Parish, Ecclesiastical district  
 RUIN - Ruin  
 RLG - Religious site  
 STG -  
