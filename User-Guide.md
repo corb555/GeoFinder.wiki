@@ -105,7 +105,7 @@ The following tabs are displayed.
 placename,--feature=abc,--iso=xyz 
   
 _placename_ - the location you want to look up.  Do not use commas.  
---_feature_ - _optional_ the feature type you want to look up.  For example:  CH for church, CSTL for castle, CMTY for cemetery.  [See full list below]((https://github.com/corb555/GeoFinder/codes)  
+--_feature_ - _optional_ the feature type you want to look up.  For example:  CH for church, CSTL for castle, CMTY for cemetery.  [See full list below](https://github.com/corb555/GeoFinder/codes)  
 --_iso_ - _optional_ The two letter ISO country code.  For example:  NL for the Netherlands  
   
 _Examples_:  
