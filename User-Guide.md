@@ -97,17 +97,17 @@ The following tabs are displayed.
 * If there is a prefix in the match, verify that GeoFinder matched what you expected and that the prefix does not include the city.  If the result is unintended, try deleting  commas to move the item from the prefix position to the city position.   
 * For the United Kingdom, the UK is the Country and, for example, England would be in the state/province hierarchy.
 * GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.  Modern county names are used (this is particularly an issue for the UK with the county name changes). 
-* Advanced lookup -  You can do an advanced lookup using by entering the following format into the place name entry:  
-placename,--feature=abc,--iso=xyz 
+* Advanced lookup -  You can do an advanced lookup by entering the following format into the place name entry:  
+`placename,--feature=abc,--iso=xyz` 
   
 _placename_ - the location you want to look up.  Do not use commas.  
 --_feature_ - _optional_ the feature type you want to look up.  For example:  CH for church, CSTL for castle, CMTY for cemetery.  [See full list below](#codes)  
 --_iso_ - _optional_ The two letter ISO country code.  For example:  NL for the Netherlands  
   
 _Examples_:  
-new*,--feature=adm1,--iso=us    -  This will list all states in the US starting with New  
-st*,--feature=ch,--iso==gb   - This will list all churches in the UK starting with St  
-be*,--feature=pp*,-iso=gb  - This will list populated locations PPL, PPLQ, etc in UK starting with Be   
+`new*,--feature=adm1,--iso=us`    lists all states in the US starting with New  
+`st*,--feature=ch,--iso==gb`   lists all churches in the UK starting with St  
+`be*,--feature=pp*,-iso=gb`  lists populated locations PPL, PPLQ, etc in UK starting with Be   
   
   
 **GEDCOM only features, not supported for Gramps XML**   
