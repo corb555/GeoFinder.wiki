@@ -109,7 +109,7 @@ _placename_ - the location you want to look up.  Do not use commas.
   
 _Examples_:  
 new*,--feature=adm1,--iso=us    -  This will list all states in the US starting with New  
-st*,--feature=ch,--iso==gb   - This will list all churches in the UK starting with St 
+st*,--feature=ch,--iso==gb   - This will list all churches in the UK starting with St  
 be*,--feature=pp*,-iso=gb  - This will list all populated locations PPL, PPLQ, etc in UK starting with Be   
   
   
@@ -150,6 +150,7 @@ If you see a problem, please report an issue here:
 
 <a name='codes'></a>
 ## Feature codes
+Geofinder will load locations from Geonames with the following codes.  These are also the codes used in Advanced Search.
 ADM0 - Country  
 ADM1 - State/Province  
 ADM2 - County  
