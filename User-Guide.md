@@ -19,7 +19,7 @@ GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, valida
 * Designed for correcting large files.  Keeps track of your progress.
 * Automatic matching wherever possible adds missing information such as missing state/province or county.
 * Standardizes place names
-* The original file is never touched.  When you are ready with place name fixes, you can generate a separate file for import to Gedcom / Gramps
+* The original file is never touched.  When you are ready with your fixes, you can generate a separate file for import to Gedcom / Gramps
 * Adds latitude/longitude 
 * Wildcard search of place database
 * Phonetic search of place database
@@ -60,7 +60,7 @@ Start up GeoFinder and select Config from the startup screen.
 
 ![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/startup_screen.png)
      
-The following tabs are displayed.  After modifications, click on the Quit button - don't merely close the application!
+The following tabs are displayed.  
     
 1. *Errors tab* - displays any configuration errors.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
 1. *Countries tab* - Select every country in the bottom pane that you are interested in and click "add". You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries in the top pane and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!  Changing the country list will cause GeoFinder to rebuild the geonames database.
@@ -100,8 +100,20 @@ The following tabs are displayed.  After modifications, click on the Quit button
 * If there is a prefix in the match, verify that GeoFinder matched what you expected and that the prefix does not include the city.  If the result is unintended, try deleting  commas to move the item from the prefix position to the city position.   
 * For the United Kingdom, the UK is the Country and, for example, England would be in the state/province hierarchy.
 * GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.  Modern county names are used (this is particularly an issue for the UK with the county name changes). 
+* Advanced lookup -  You can do an advanced lookup using by entering the following format into the place name entry:  
+placename,--feature=abc,--iso=xyz 
   
-* GEDCOM only features, not supported for Gramps XML:   
+_placename_ - the location you want to look up.  Do not use commas.  
+--_feature_ - _optional_ the feature type you want to look up.  For example:  CH for church, CSTL for castle, CMTY for cemetery.  [See full list below](codes)  
+--_iso_ - _optional_ The two letter ISO country code.  For example:  NL for the Netherlands  
+  
+_Examples_:  
+new*,--feature=adm1,--iso=us    -  This will list all states in the US starting with New  
+st*,--feature=ch,--iso==gb   - This will list all churches in the UK starting with St 
+be*,--feature=pp*,-iso=gb  - This will list all populated locations PPL, PPLQ, etc in UK starting with Be   
+  
+  
+**GEDCOM only features, not supported for Gramps XML**   
 * At the bottom of the screen you will see the persons name, date and event that the place refers to .  This can be helpful for tracking down incomplete place names. 
 * The Event date is used to validate that the location name existed when the event occurred.  For example, if you list a birth of 1520 in Boston, Massachusetts, it will display, "VERIFY DATE".  Location dates are currently checked for State/Province in US/Canada and are based on data from (https://en.wikipedia.org/wiki/List_of_North_American_settlements_by_year_of_foundation)
 
@@ -135,5 +147,45 @@ The following tabs are displayed.  After modifications, click on the Quit button
 ## Reporting Issues  
 If you see a problem, please report an issue here:  
 [Report Issue](https://github.com/corb555/GeoFinder/issues)
+
+<a name='codes'></a>
+## Feature codes
+ADM0 - Country  
+ADM1 - State/Province  
+ADM2 - County  
+ADM3 - Township   
+ADM4 - Precinct 
+ADMF - 
+CH - Church   
+CSTL - Castle 
+CMTY - Cemetery  
+EST - Estate  
+HSP - Hospital  
+HSTS - Historic site  
+ISL - Island  
+MSQE - Mosque   
+MSTY - Monastery   
+MT - Mount/Mountain  
+MUS - Museum   
+PAL - Palace  
+PPL - Populated Location - Town 
+PPLA - Populated Location - Administrative  
+PPLA2 -  
+PPLA3 -  
+PPLA4 -  
+PPLC -  
+PPLG -  
+PPLH -  
+PPLL - Populated Location - Village  
+PPLQ - Populated Location - Historical  
+PPLX -   
+PRK - Park  
+PRN -  
+RUIN - Ruin  
+RLG - Religious site  
+STG -  
+SQR - Square  
+SYG - Synagogue  
+VAL - Valley  
 
 [Top](#top) 
