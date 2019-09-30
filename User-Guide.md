@@ -73,13 +73,9 @@ The following tabs are displayed.
 
 1. Launch geofinder from the command line.    
 `geofinder`  
-  
-**First Time**  
-1.   The tool will read in the geoname data files and create a geonames database.  The first time you do this it will take about 5-10 minutes to process allCountries and 5-10 minutes for AlternateNames. Subsequent startup will be instantaneous.  
-1. Press Choose to select the exported file you want to work on.  (You will need to use your Ancestry software to export a Gedcom or Gramps file.  GEDCOM export files must end in .ged.  Gramps export files must end in .gramps and must be uncompressed and not media packages.  You only need to choose the filename once unless you want to switch to a different ancestry tree.
-
-**Normal Workflow**  
-1. Press Open to open the export file.
+1. Press Choose to select the exported file you want to work on.  (You will need to use your Ancestry software to export a Gedcom or Gramps file.  GEDCOM export files must end in .ged.  Gramps export files must end in .gramps and must be uncompressed and not media packages.  You only need to choose the filename once unless you want to switch to a different ancestry tree.  
+1. Press Open to open the export file.  
+1. The first time GeoFinder is run, it will read in the geoname data files and create a geonames database.  The first time you do this it will take about 5-10 minutes loading allCountries.txt and 5-10 minutes loading AlternateNamesV2.txt. Subsequent startup will be instantaneous.  
 1. The tool presents error details for the first place that doesn't have an exact match. The user can edit the place in the entry box in the middle of the screen and click Verify.  If there is no exact match, any partial matches will be listed. If one of those is what you are looking for, click on it and then click Verify.
 1. *Verify Button* - If there is an error, edit it to fix it.  Then press Verify to see if the new entry is found.  Repeat edit/verify until the item is found.  You can also press the "Enter" key to verify your edit rather than clicking on Verify.  If there is a list of Partial Matches, you can click on the one you want and then click Verify.  Ctl-Z will undo text edits and Ctl-Y will redo (even on the Mac you need to use Control, not Command).  See Matching Guidelines below for further help.
 1. *Save Button* - Once the item is found (Match!),  press “Save”.  That item will be updated with your new entry and any subsequent cases of the error will be automatically replaced with that fix. When a match is found, review the details carefully before clicking save.  Once Save or Skip is pressed, the utility will scan for the next place with an error.  
