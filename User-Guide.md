@@ -104,7 +104,7 @@ The following tabs are displayed.
 placename,--feature=abc,--iso=xyz 
   
 _placename_ - the location you want to look up.  Do not use commas.  
---_feature_ - _optional_ the feature type you want to look up.  For example:  CH for church, CSTL for castle, CMTY for cemetery.  [See full list below](codes)  
+--_feature_ - _optional_ the feature type you want to look up.  For example:  CH for church, CSTL for castle, CMTY for cemetery.  [See full list below]((https://github.com/corb555/GeoFinder/codes)  
 --_iso_ - _optional_ The two letter ISO country code.  For example:  NL for the Netherlands  
   
 _Examples_:  
@@ -150,7 +150,7 @@ If you see a problem, please report an issue here:
 
 <a name='codes'></a>
 ## Feature codes
-Geofinder will load locations from Geonames with the following codes.  These are also the codes used in Advanced Search.
+Geofinder will load locations from Geonames with the following codes.  These are also the codes used in Advanced Search.  
 ADM0 - Country  
 ADM1 - State/Province  
 ADM2 - County  
@@ -169,7 +169,7 @@ MSTY - Monastery
 MT - Mount/Mountain  
 MUS - Museum   
 PAL - Palace  
-PPL - Populated Location - Town 
+PPL - Populated Location - Town  
 PPLA - Populated Location - Administrative  
 PPLA2 -  
 PPLA3 -  
