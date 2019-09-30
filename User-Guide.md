@@ -182,7 +182,6 @@ PRN - Prison
 PRSH - Parish, Ecclesiastical district  
 RUIN - Ruin  
 RLG - Religious site  
-STG -  
 SQR - Square  
 SYG - Synagogue  
 VAL - Valley  
