@@ -7,7 +7,7 @@ GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, valida
 [Overview](#overview)  
 [Installation](#installation)  
 [Config Tab Usage](#config)   
-[Advanced Configuration](#advanced)
+[Advanced Configuration](#advanced)  
 [GeoFinder Usage](#geofinder)   
 [Matching Guidelines](#match)  
 [Notes](#notes)    
