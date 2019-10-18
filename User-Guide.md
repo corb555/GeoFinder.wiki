@@ -7,6 +7,7 @@ GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, valida
 [Overview](#overview)  
 [Installation](#installation)  
 [Config Tab Usage](#config)   
+[Advanced Configuration](#advanced)
 [GeoFinder Usage](#geofinder)   
 [Matching Guidelines](#match)  
 [Notes](#notes)    
@@ -66,7 +67,7 @@ The following tabs are displayed.
 1. *Errors tab* - displays any configuration errors.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
 1. *Countries tab* - Select every country in the bottom pane that you are interested in and click "add". You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries in the top pane and then click on Remove. GeoNames has over 25M entries and this helps reduce the footprint.  Click Add and click Quit when you are done or your changes will not be saved!  Changing the country list will cause GeoFinder to rebuild the geonames database.
 ![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/country_tab.png)
-1.  See Advanced for the description of the other tabs
+1.  See [Advanced Configuration](#advanced) section below for the description of the other tabs
 
 <a name="geofinder"></a>
 ## GeoFinder Usage:
@@ -96,7 +97,7 @@ The following tabs are displayed.
 * Prefix -  When a match occurs, the "Prefix" section will include any items before the matched city.  It will be pre-pended to the match when the item is written out. E.g. 10 Downing St, London, England, United Kingdom, where 10 Downing St is the Prefix.  The prefix section can contain anything.
 * If there is a prefix in the match, verify that GeoFinder matched what you expected and that the prefix does not include the city.  If the result is unintended, try deleting  commas to move the item from the prefix position to the city position.   
 * For the United Kingdom, the UK is the Country and, for example, England would be in the state/province hierarchy.
-* GeoFinder generally uses modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.  Modern county names are used (this is particularly an issue for the UK with the county name changes). 
+* GeoFinder defaults to modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.  You can also add place names in other languages (see [Advanced Configuration](#advanced) below).  Modern county names are used (this is particularly an issue for the UK with the county name changes). 
 * Advanced lookup -  You can do an advanced lookup by entering the following format into the place name entry:  
 `placename,--feature=abc,--iso=xyz` 
   
