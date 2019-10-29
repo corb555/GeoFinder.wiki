@@ -51,7 +51,7 @@ Prerequisites: Python 3.6 or higher
 1. GeoFinder will start up.  Click on the Config button.  
 1. Click on the geonames.org button or go to [geonames.org](https://download.geonames.org/export/dump/) and download the files below, unzip them and install in the specified folder  
 *  allcountries.zip  
-*  alternateNamesV2.txt (optional but recommended)  
+*  alternateNamesV2.txt (optional but recommended.  Be sure to get V2, not V1)  
 1. Add the countries you are interested in, as described below.  
 1. Click on Quit and restart geofinder.  
 
