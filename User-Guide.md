@@ -150,6 +150,9 @@ GeoFinder will generate a CSV file for import to Gramps.  This file only contain
 If you see a problem, please report an issue here:  
 [Report Issue](https://github.com/corb555/GeoFinder/issues)
 
+On Windows you can get a diagnostic log by starting geofinder as follows:  
+`geofinder > output.txt 2>&1`  
+
 <a name='codes'></a>
 ## Feature codes
 Geofinder will load locations from Geonames with the following codes.  These are also the codes used in Advanced Search.  
