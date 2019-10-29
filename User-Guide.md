@@ -151,7 +151,7 @@ If you see a problem, please report an issue here:
 [Report Issue](https://github.com/corb555/GeoFinder/issues)
 
 On Windows you can get a diagnostic log by starting geofinder as follows:  
-`geofinder > output.txt 2>&1`  
+`geofinder > geofinder.log 2>&1`  
 
 <a name='codes'></a>
 ## Feature codes
