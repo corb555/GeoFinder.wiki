@@ -84,7 +84,7 @@ The following tabs are displayed.
 1. *Map Button* - Click on Map button to bring up a browser with a map of the matching place.  This button is only enabled when there is a match and GeoFinder has a lat/lon for mapping.
 1. *Skip Button* - If you are unable to find a fix for the locations,  press “Skip” and the item will be skipped.  Any subsequent cases of the error will also be skipped. If you later find a fix, run GeoUtil to remove the item from the Skip list.
 1. *Quit Button* -  You can stop at any time by pressing “quit”.  When you select quit, it will ask whether you want to quit immediately or generate a file for importing into Gedcom/Gramps.  In either case your work is preserved - the next time you start GeoFinder it will scan the GEDCOM/Gramps export file, apply all your changes and bring you to the last item you worked on.  
-1. If you choose to create a file for importing to ancestry software, Geofinder will go through the remainder of the file and apply any global changes and strong matches and write out the full GEDCOM/Gramps file for importing back to your ancestry software.   This takes about a minute to create an import file per 1000 places.  IMPORTANT - always be sure to do a new export from the ancestry software, open that in GeoFinder and create an up to date file for importing.  If you're not sure if your file is up to date, it is always a good idea to do a new export from your ancestry software and use that with GeoFinder.  All your previous changes will be used for the new export.
+1. If you choose to create a file for importing to ancestry software, Geofinder will go through the remainder of the file and apply any global changes and strong matches and write out the GEDCOM/Gramps file for importing back to your ancestry software.   This takes about a minute to create an import file per 1000 places.  IMPORTANT - always be sure to do a new export from the ancestry software, open that in GeoFinder and create an up to date file for importing.  If you're not sure if your file is up to date, it is always a good idea to do a new export from your ancestry software and use that with GeoFinder.  All your previous changes will be used for the new export.
   
 
 <a name="match"></a>
@@ -98,7 +98,7 @@ The following tabs are displayed.
 * For the United Kingdom, the United Kingdom is the Country and, for example, England would be in the state/province hierarchy above.  Generally you can just enter Scotland or England, etc. without adding United Kingdom.
 * GeoFinder defaults to modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.   
 * You can add names in other languages (see [Advanced Configuration](#advanced) below).  
-* Advanced lookup -  You can do an advanced lookup by entering the following format into the place name entry:  
+* Advanced lookup (v0.8) -  You can do an advanced lookup by entering the following format into the place name entry:  
 `placename,--feature=abc,--iso=xyz` 
   
 _placename_ - the location you want to look up.  Do not use commas.  
@@ -116,7 +116,7 @@ _Examples_:
 * The Event date is used to validate that the location name existed when the event occurred.  For example, if you list a birth of 1520 in Boston, Massachusetts, it will display, "VERIFY DATE".  Location dates are currently checked for State/Province in US/Canada and are based on data from (https://en.wikipedia.org/wiki/List_of_North_American_settlements_by_year_of_foundation)
 
 **Gramps only features (v.0.7 and higher)**
-GeoFinder will generate a CSV file for import to Gramps.  This file only contains Place items that GeoFinder has matched.  It will also generate the Enclosure hierarchy in Gramps.
+GeoFinder will generate a CSV file for import to Gramps.  This file only contains Place items that GeoFinder has matched and can be imported over the existing Gramps tree.  It will also generate the Enclosure hierarchy in Gramps.
 
 
 <a name="advanced"></a>
