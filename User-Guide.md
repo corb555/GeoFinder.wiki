@@ -40,8 +40,8 @@ You can stop at any time and when you restart, it will apply all the changes and
 
 Prerequisites: Python 3.6 or higher  
 
-1. If you are on Windows, you will first need to install Python. Select the option to add all programs to the PATH in the Python setup dialog.  See instructions here:  
-[Python Installation for Windows](https://docs.python.org/3/using/windows.html)
+1. If you are on Windows, you will first need to install Python. Download python from python.org.  Run install: Select the options to: 1) Install launcher for all users, 2) add Python to PATH  
+
 1.  Windows/Mac: Bring up the Command Prompt (Windows) or Terminal (Mac) and type:   
   `pip3 install geofinder --upgrade`  
 1.  Linux: Bring up the Terminal and type:   
