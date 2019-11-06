@@ -98,6 +98,7 @@ The following tabs are displayed.
 * For the United Kingdom, the United Kingdom is the Country and, for example, England would be in the state/province hierarchy above.  Generally you can just enter Scotland or England, etc. without adding United Kingdom.  Note that a common error is to have a Scottish or Welsh town listed as England.  In this case Geofinder will not find a match.  Try removing England from the search but keep United Kingdom in the search.
 * GeoFinder defaults to modern English names for most entries.   For example, you will need to use Florence, Italy - not Firenze.  Unfortunately this is not entirely consistent and you may need to use a local name.   
 * You can add names in other languages (see [Advanced Configuration](#advanced) below).  
+* All searches are case insensitive.  
 * Advanced lookup (v0.8) -  You can do an advanced lookup by entering the following format into the place name entry.  You can use this to look for a particular feature type, for example CMTY to find all cemeteries.  
     
 `placename,--feature=abc,--iso=xyz` 
@@ -107,16 +108,16 @@ _placename_ - the location you want to look up.  Do not use commas.
 --_iso_ - The two letter ISO country code.  For example:  NL for the Netherlands  
   
 _Examples_:  
-`new*,--feature=adm1,--iso=us`    lists all states in the US starting with New  
-`st*,--feature=ch,--iso==gb`   lists all churches in the UK starting with St  
-`be*,--feature=pp*,-iso=gb`  lists populated locations PPL, PPLQ, etc in UK starting with Be   
+`new*,--feature=adm1,--iso=us`    lists all states in the US starting with new  
+`st*,--feature=ch,--iso==gb`   lists all churches in the UK starting with st  
+`be*,--feature=pp*,-iso=gb`  lists populated locations PPL, PPLQ, etc in UK starting with be   
   
   
 **GEDCOM only features, not supported for Gramps XML**   
 * At the bottom of the screen you will see the persons name, date and event that the place refers to .  This can be helpful for tracking down incomplete place names. 
 * The Event date is used to validate that the location name existed when the event occurred.  For example, if you list a birth of 1520 in Boston, Massachusetts, it will display, "VERIFY DATE".  Location dates are currently checked for State/Province in US/Canada and are based on data from (https://en.wikipedia.org/wiki/List_of_North_American_settlements_by_year_of_foundation)
 
-**Gramps only features (v.0.7 and higher)**
+**Gramps only features (v.0.7 and higher)**  
 GeoFinder will generate a CSV file for import to Gramps.  This file only contains Place items that GeoFinder has matched.  It can be imported over the existing Gramps tree.  It will also generate the Enclosure hierarchy in Gramps.
 
 
