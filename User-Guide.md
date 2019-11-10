@@ -10,6 +10,7 @@ GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, valida
 [Advanced Configuration](#advanced)  
 [GeoFinder Usage](#geofinder)   
 [Matching Guidelines](#match)  
+[Feature Codes](#codes)  
 [Notes](#notes)    
 [Adding Missing Locations](#missing)  
 [Reporting Issues](#issues)
@@ -167,7 +168,7 @@ ADMF - Administrative Facility
 CH - Church   
 CSTL - Castle 
 CMTY - Cemetery  
-EST - Estate 
+EST - Estate  
 FT - Fort   
 HSP - Hospital  
 HSTS - Historic site  
