@@ -158,7 +158,7 @@ On Windows you can get a diagnostic log by starting geofinder as follows:
 
 <a name='codes'></a>
 ## Feature codes
-Geofinder will load locations from Geonames with the following codes.  These are also the codes used in Advanced Search.  
+Geofinder will load locations from Geonames with the following codes and use them to rank results.  These are also the codes used in Advanced Search.  Note: PP1M, P1HK, P10K do not exist in Geonames and are created by geofinder.  
 ADM0 - Country  
 ADM1 - State/Province  
 ADM2 - County  
