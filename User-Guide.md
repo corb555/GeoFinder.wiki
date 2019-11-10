@@ -191,6 +191,7 @@ PPLQ - Populated Location - Historical
 PPLX - Neighborhood  
 PP1M - Population over 1M  
 P1HK - Population over 100K  
+P10K - Population over 10K
 PRK - Park  
 PRN - Prison  
 PRSH - Parish, Ecclesiastical district  
