@@ -163,7 +163,7 @@ ADM0 - Country
 ADM1 - State/Province  
 ADM2 - County  
 ADM3 - Township   
-ADM4 - Precinct 
+ADM4 - Precinct  
 ADMF - Administrative Facility  
 CH - Church   
 CSTL - Castle  
