@@ -164,9 +164,9 @@ ADM1 - State/Province
 ADM2 - County  
 ADM3 - Township   
 ADM4 - Precinct 
-ADMF - Administrative Facility
+ADMF - Administrative Facility  
 CH - Church   
-CSTL - Castle 
+CSTL - Castle  
 CMTY - Cemetery  
 EST - Estate  
 FT - Fort   
@@ -183,14 +183,14 @@ PPLA - Populated Location - Administrative1
 PPLA2 -  Populated Location - Administrative2  
 PPLA3 -  Populated Location - Administrative3  
 PPLA4 -  Populated Location - Administrative4  
-PPLC -  Capital
-PPLG -  Seat of Government
-PPLH -  Historical
+PPLC -  Capital  
+PPLG -  Seat of Government  
+PPLH -  Historical  
 PPLL - Populated Location - Village  
 PPLQ - Populated Location - Historical  
-PPLX - Neighborhood
-PP1M - Population over 1M 
-P1HK - Population over 100K
+PPLX - Neighborhood  
+PP1M - Population over 1M  
+P1HK - Population over 100K  
 PRK - Park  
 PRN - Prison  
 PRSH - Parish, Ecclesiastical district  
