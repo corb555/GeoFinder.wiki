@@ -151,7 +151,9 @@ GeoFinder will generate a CSV file for import to Gramps.  This file only contain
 <a name='issues'></a>
 ## Reporting Issues  
 If you see a problem or have an enhancement suggestion, please report the issue here by clicking on the New Issue button:  
-[Report Issue](https://github.com/corb555/GeoFinder/issues)
+[Report Issue](https://github.com/corb555/GeoFinder/issues)  
+
+Pull requests are welcome!
 
 On Windows you can get a diagnostic log by starting geofinder as follows:  
 `geofinder > geofinder.log 2>&1`  
