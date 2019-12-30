@@ -14,6 +14,7 @@ GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, valida
 [Notes](#notes)    
 [Adding Missing Locations](#missing)  
 [Reporting Issues](#issues)
+[Developers] (#developers)
 
 <a name="features"></a>
 ## Features
@@ -153,10 +154,13 @@ GeoFinder will generate a CSV file for import to Gramps.  This file only contain
 If you see a problem or have an enhancement suggestion, please report the issue here by clicking on the New Issue button:  
 [Report Issue](https://github.com/corb555/GeoFinder/issues)  
 
-Pull requests are welcome!
-
 On Windows you can get a diagnostic log by starting geofinder as follows:  
 `geofinder > geofinder.log 2>&1`  
+
+## Developers
+
+Pull requests are welcome!
+See [Developer Documentation] (https://corb555.github.io/GeoFinder/) for more information
 
 <a name='codes'></a>
 ## Feature codes
