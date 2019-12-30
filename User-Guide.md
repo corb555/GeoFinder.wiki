@@ -13,8 +13,8 @@ GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, valida
 [Feature Codes](#codes)  
 [Notes](#notes)    
 [Adding Missing Locations](#missing)  
-[Reporting Issues](#issues)
-[Developers] (#developers)
+[Reporting Issues](#issues)   
+[Developers] (#developers)   
 
 <a name="features"></a>
 ## Features
@@ -159,8 +159,10 @@ On Windows you can get a diagnostic log by starting geofinder as follows:
 
 ## Developers
 
-Pull requests are welcome!
-See [Developer Documentation] (https://corb555.github.io/GeoFinder/) for more information
+Pull requests are welcome!   
+See   
+[Developer Documentation] (https://corb555.github.io/GeoFinder/)   
+for more information   
 
 <a name='codes'></a>
 ## Feature codes
