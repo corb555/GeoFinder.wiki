@@ -1,5 +1,5 @@
 <a name="top"></a>
-# GeoFinder - v 0.8
+# GeoFinder - v 1.x
 GeoFinder reads the place names in a GEDCOM or Gramps XML genealogy file, validates and corrects them and adds their latitude and longitude. For unrecognized places, it supports wildcard searches, phonetic searches, and search by feature type from the 20M entry geoname.org database.
 
 ### Contents  
