@@ -67,7 +67,7 @@ Start up GeoFinder and select Config from the startup screen.
 The following tabs are displayed.  
     
 1. *Errors tab* - displays any configuration errors.  Fix any errors shown.  You will need to restart Geofinder to re-verify the error status.   
-1. *Countries tab* - Select every country in the bottom pane that you are interested in and click "add". You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries in the top pane and then click on Remove. GeoNames has over 25M entries and this helps reduce the database footprint.  Click Add and click Quit when you are done or your changes will not be saved!  Changing the country list will cause GeoFinder to rebuild the geonames database.
+1. *Countries tab* - Select every country in the bottom pane that you are interested in and click "add". You can Ctl-click on multiple countries and then click Add.  To remove countries from the list, click on the countries in the top pane and then click on Remove. GeoNames has over 25M entries and this helps reduce the database footprint to only the countries you need.  Click Add and click Quit when you are done or your changes will not be saved!  Changing the country list will cause GeoFinder to rebuild the geonames database.
 ![](https://github.com/corb555/GeoFinder/blob/master/geofinder/docs/country_tab.png)
 1.  See [Advanced Configuration](#advanced) section below for the description of the other tabs
 
@@ -126,9 +126,9 @@ GeoFinder will generate a CSV file for import to Gramps.  This file only contain
 <a name="advanced"></a>
 ## Advanced Configuration Tabs
 
-1. *Skip List tab* - The skip list is a list of the places that GeoFinder was unable to match and you marked to skip (write out as-is). If you had selected "Skip", but you now know the correct name, you can delete it from the skiplist here and then re-run GeoFinder.py to fix it.  To remove items from the list, click on the items and then click on Remove. You can control-click to select multiple items to remove.  The list is blank until you have run GeoFinder and skipped items. Be sure to click the "Remove" button before quitting. 
+1. *Skip List tab* - The skip list is a list of the places that GeoFinder was unable to match and that you marked to skip (write out as-is). If you had selected "Skip", but you now know the correct name, you can delete it from the skiplist here and then re-run GeoFinder to fix it.  To remove items from the list, click on the items and then click on Remove. You can control-click to select multiple items to remove.  The list is blank until you have run GeoFinder and skipped items. Be sure to click the "Remove" button before quitting. 
 1. *Replace tab* - This is the list of all entries that you found fixes for.  The left shows the original entry and the right shows your update.  If you determine that a replacement was erroneous, you can delete it here. To remove items from the list, click on the items and then click on Remove.  You can control-click to select multiple items to remove.  The list is blank until you have run GeoFinder and replaced items. Be sure to click the "Remove" button before quitting. The brackets denote the prefix (text which did not match gazeteer).  Their contents are output to the Gedcom/Gramps file prepended to the location (with the brackets removed).  
-2. *Features Tab* - Places in geonames.org are categorized into one of 645 feature codes (village, harbor, etc). GeoFinder only reads in feature codes that would be useful for Genealogy and ignores others (such as Refinery). It will only read in an entry into the database if it is in the Features list.  Normally you should not need to change this but if you find a key feature missing (for example if you have ancestors that were born at Refineries), you can add the feature class here.  You can go to geonames.org to see a description of the feature codes.  If you run across a missing feature class that you think would be generally useful, please file an Issue to have it added as a default.  Changing this will cause GeoFinder to rebuild the geonames database.  
+2. *Features Tab* - Places in geonames.org are categorized into one of 645 feature types (village, harbor, etc). GeoFinder only reads in feature codes that would be useful for Genealogy and ignores others (such as Refinery). It will only read in an entry into the database if it is in the Features list.  Normally you should not need to change this but if you find a key feature missing (for example if you have ancestors that were born at Refineries), you can add the feature class here.  You can go to geonames.org to see a description of the feature codes.  If you run across a missing feature class that you think would be generally useful, please file an Issue to have it added as a default.  Changing this will cause GeoFinder to rebuild the geonames database.  
 3. *Languages Tab* - The AlternateNamesV2.txt file has alternative place names in various languages.  Only the languages listed in this tab will be loaded.  Enter the [ISO 2 letter language code]https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)  that you are interested in in the bottom pane and click "add".   To remove items from the list, click on the items in the top pane and then click on Remove.  Note that this only effects alternate names.  The main database will still contain English names. Changing this will cause GeoFinder to rebuild the geonames database.  
 4. *Output Tab* - This allows you to specify text replacements for the output to Gedcom or Gramps. This lets you modify output phrases, for example you could change "United Kingdom" to "UK" on output. Enter the original text in the first box and the replacement you want in the second box, then click Add.   To remove items from the list, click on the items in the top pane and then click on Remove.  
 
@@ -195,9 +195,9 @@ PPLH -  Historical
 PPLL - Populated Location - Village  
 PPLQ - Populated Location - Historical  
 PPLX - Neighborhood  
-PP1M - Population over 1M  
-P1HK - Population over 100K  
-P10K - Population over 10K  
+PP1M - Cities with population over 1M  
+P1HK - Cities with population over 100K  
+P10K - Cities with population over 10K  
 PRK - Park  
 PRN - Prison  
 PRSH - Parish, Ecclesiastical district  
